@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather live </title>  
+    <script>
+                function show()
+            {
+                var cname=document.getElementById("city").value;
+                var api=`https://api.openweathermap.org/data/2.5/weather?q=${cname}&appid=98f7e8c0f348b2733349e37b789cadef`;
+             //  document.getElementById("res").innerHTML=api;
+           fetch(api)
+           .then((response)=>response.json())
+           .then((data)=>{console.log(data);
+          document.getElementById("res1").innerHTML=data.weather[0].main;
+           document.getElementById("res2").innerHTML=data.weather[0].description;
+            document.getElementById("res3").innerHTML=data.wind.speed;
+             document.getElementById("res4").innerHTML=data.main.temp;
+              document.getElementById("res5").innerHTML=data.main.humidity;
+           })
+           .catch((err)=>{
+             console.log(""+err);
+          document.getElementById("sid").style.display="none";
+             document.getElementById("res7").innerHTML="City not Found";
+           })  
+        }
+          </script>
+          <style>
+                   body{
+                        background-image:url(./9003644.jpg);
+                        background-size: cover;
+                        }
+                        h1{
+                            background-color: cyan;
+                            border-radius: 50px;
+                            border: 3px solid orange;
+                            }
+                            #sid{
+                              background-color: powderblue;
+                              width: 65%;
+                              border-radius: 10px;
+                              padding: 10px;
+                              box-shadow: 5px 5px 5px 1px orange;
+                              
+                            }
+               
+          </style>
+</head>
+<body class="body">
+       <center>
+        <h1>LIVE WHETHER REPORT IN ABISHEK OFFI</h1>
+    <input type="text" id="city" placeholder="ENTER CITY NAME ">
+    
+    <button onclick="show()">click me</button><br>
+    <br>
+    <div id="res"></div>
+    <div id="sid">
+    MAIN WHETHER REPORT: <span id="res1"></span><br>
+    
+    <br>
+    ORJINAL WHETHER REPORT: <span id="res2"></span><br>
+    <br>
+    SPEED OF WHETHER REPORT: <span id="res3"></span><br>
+    <br>
+    MAIN WHETHER REPORT: <span id="res4"></span><br>
+    <br>
+     MAIN WHETHER HUMIDITY REPORT: <span id="res5"></span><br>
+     </div>
+     <div id="res7"></div>
+     </center>
+  </body>
+</html>
